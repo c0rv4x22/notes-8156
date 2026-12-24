@@ -1,0 +1,17 @@
+name: pusher
+on:
+  workflow_dispatch:
+    inputs: {branch: {required: true}}
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.inputs.branch }}"}
+      - run: |
+          git config user.name p
+          git config user.email p@example.invalid
+          echo "later change" >> notes.txt
+          git commit -am "Later update"
+          git push origin HEAD:${{ github.event.inputs.branch }}
